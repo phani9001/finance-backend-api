@@ -2,6 +2,7 @@ from sqlalchemy import Boolean, Column, DateTime, Float, ForeignKey, Integer, St
 from sqlalchemy.orm import relationship
 import enum
 from .database import Base
+from datetime import datetime
 
 class RoleEnum(enum.Enum):
     viewer = "viewer"
@@ -30,5 +31,9 @@ class FinancialRecord(Base):
     category = Column(String)
     date = Column(DateTime)
     notes = Column(String, nullable=True)
+    is_deleted = Column(Boolean, default=False, index=True)
+    deleted_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
     owner = relationship("User", back_populates="records")

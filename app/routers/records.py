@@ -18,13 +18,24 @@ def read_records(
     limit: int = 100,
     type_filter: str = Query(None, alias="type"),
     category: str = Query(None),
+    search: str = Query(None, description="Search in category and notes"),
     date_from: datetime = Query(None),
     date_to: datetime = Query(None),
     db: Session = Depends(get_db),
     current_user: models.User = Depends(viewer_or_above)
 ):
     user_id = get_user_filter(current_user)
-    records = crud.get_records(db, user_id=user_id, skip=skip, limit=limit, type_filter=type_filter, category_filter=category, date_from=date_from, date_to=date_to)
+    records = crud.get_records(
+        db, 
+        user_id=user_id, 
+        skip=skip, 
+        limit=limit, 
+        type_filter=type_filter, 
+        category_filter=category, 
+        search=search,
+        date_from=date_from, 
+        date_to=date_to
+    )
     return records
 
 @router.post("/", response_model=schemas.FinancialRecord)

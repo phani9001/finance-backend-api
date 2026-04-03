@@ -18,6 +18,25 @@ var/
 wheels/
 *.egg-info/
 .installed.cfg
+
+# Database
+*.db
+test.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+.venv
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
 *.egg
 MANIFEST
 
